@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的第一個網頁</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    h1 { font-size: 32px; margin-bottom: 12px; }
+    p { color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+    .clock {
+      margin-top: 28px;
+      font-size: 15px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .footer { margin-top: 32px; font-size: 13px; color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">● 已成功上線</span>
+    <h1>Hello, World 👋</h1>
+    <p>這是我的第一個測試網頁。</p>
+    <p>如果你看得到這頁,代表 GitHub → Vercel 的發佈流程已經跑通。</p>
+    <div class="clock" id="clock"></div>
+    <div class="footer">由 Hermes 協助建立</div>
+  </div>
+
+  <script>
+    function tick() {
+      const now = new Date();
+      document.getElementById('clock').textContent =
+        '現在時間 ' + now.toLocaleString('zh-TW');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
