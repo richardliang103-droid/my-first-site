@@ -14,6 +14,14 @@
         "intro",
         "說明"
       ]
+    },
+    {
+      "id": "2026-06-15-fable5-ban-presentation",
+      "title": "Fable 5 禁令：美國政府對 Anthropic 最新模型的出口管制分析",
+      "date": "2026-06-15",
+      "description": "簡述為何美國政府禁止 Fable 5 與 Mythos 5，以及影響與回應",
+      "path": "slides/2026-06-15-fable5-ban-presentation/index.html",
+      "theme": "tokyo-night"
     }
   ]
 }

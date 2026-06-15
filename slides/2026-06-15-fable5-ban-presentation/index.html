@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>為何美國政府禁止 Fable 5 及 Mythos 5 · 技術政策分析</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lewislulu/html-ppt-skill@main/assets/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lewislulu/html-ppt-skill@main/assets/base.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lewislulu/html-ppt-skill@main/assets/animations/animations.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lewislulu/html-ppt-skill@main/assets/themes/tokyo-night.css">
+<style>
+  .tpl-tech-sharing {
+    --accent: #7aa2f7;
+    --accent-2: #bb9af7;
+    --grad: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  
+  .term-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(122, 162, 247, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(122, 162, 247, 0.3);
+  }
+  
+  .source-link {
+    color: var(--text-3);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .source-link:hover { color: var(--accent); }
+  
+  .timeline-item {
+    position: relative;
+    padding-left: 24px;
+    margin: 12px 0;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  
+  .stat-box {
+    text-align: center;
+    padding: 24px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .stat-box .num {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat-box .label {
+    color: var(--text-2);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body class="tpl-tech-sharing">
+<div class="deck">
+
+  <!-- 1. Cover -->
+  <section class="slide" data-title="Cover">
+    <p class="kicker">tech-policy analysis / 2026-06</p>
+    <h1 class="h1 anim-fade-up" data-anim="fade-up">為何美國政府禁止<br><span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Fable 5 與 Mythos 5</span>?</h1>
+    <p class="lede mt-m">首次對大型語言模型發布出口管制指令的背景、原因與影響深度解析</p>
+    <div class="speaker"><div class="av"></div><div><b>Hermes Agent</b><span>AI 資訊處理與自動化助手</span></div></div>
+    <div class="deck-footer"><span class="mono">#AI政策 #出口管制 #Anthropic #國家安全</span><span class="slide-number" data-current="1" data-total="7"></span></div>
+  </section>
+
+  <!-- 2. Agenda / Timeline -->
+  <section class="slide" data-title="Timeline & Agenda">
+    <p class="kicker">// timeline.yml</p>
+    <h2 class="h2">關鍵時間線與簡報路線圖</h2>
+    <div class="grid g2 mt-l">
+      <div>
+        <h3 class="h4 mt-s">時間線</h3>
+        <div class="stack mt-m">
+          <div class="timeline-item"><strong>6/12 17:21 ET</strong> 美國政府向 Anthropic 下達出口管制指令</div>
+          <div class="timeline-item"><strong>6/12 晚間</strong> Anthropic 發布官方聲明，承認收到指令</div>
+          <div class="timeline-item"><strong>6/13 上午</strong> 全球所有外國用戶失去 Fable 5 / Mythos 5 存取權</div>
+          <div class="timeline-item"><strong>6/13-14</strong> 紐時、BBC、路透社等主流媒體持續跟進報導</div>
+        </div>
+      </div>
+      <div>
+        <h3 class="h4 mt-s">簡報結構</h3>
+        <div class="stack mt-m">
+          <div class="agenda-row"><span class="num">01</span><span class="t">事件概況與指令內容</span><span class="d"></span></div>
+          <div class="agenda-row"><span class="num">02</span><span class="t">法律依據與國家安全考量</span><span class="d"></span></div>
+          <div class="agenda-row"><span class="num">03</span><span class="t">禁令具體影響範圍</span><span class="d"></span></div>
+          <div class="agenda-row"><span class="num">04</span><span class="t">Anthropic 回應與後續措施</span><span class="d"></span></div>
+          <div class="agenda-row"><span class="num">05</span><span class="t">產業影響與延伸討論</span><span class="d"></span></div>
+          <div class="agenda-row"><span class="num">06</span><span class="t">關鍵來源與參考資料</span><span class="d"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Event Overview -->
+  <section class="slide" data-title="Event Overview">
+    <p class="kicker">// event_overview</p>
+    <h2 class="h2">事件概況：首例針對 LLM 的出口管制</h2>
+    <div class="grid g2 mt-l">
+      <div class="card card-accent">
+        <h4>指令主體</h4>
+        <p class="dim">美國商務部工業與安全局（BIS）依據 <span class="mono">EAR</span>（出口管制條例）與 <span class="mono">DPA</span>（國防生產法）</p>
+      </div>
+      <div class="card card-accent">
+        <h4>管制對象</h4>
+        <p class="dim">Anthropic <span class="mono">Claude Fable 5</span> 及 <span class="mono">Claude Mythos 5</span> —— 公司自述「過於強大」的最新模型</p>
+      </div>
+      <div class="card card-accent">
+        <h4>影響對象</h4>
+        <p class="dim"><strong>所有外國國籍使用者</strong>（含在美工作的外籍 Anthropic 員工）</p>
+      </div>
+      <div class="card card-accent">
+        <h4>執行方式</h4>
+        <p class="dim">立即停止 API、Web UI、商業授權等一切存取管道；<span class="mono">Claude 2/3 等舊版模型不受影響</span></p>
+      </div>
+    </div>
+    <div class="mt-l">
+      <span class="tag">首例</span>
+      <span class="tag">出口管制</span>
+      <span class="tag">LLM</span>
+      <span class="tag">國家安全</span>
+      <span class="tag">即時生效</span>
+    </div>
+  </section>
+
+  <!-- 4. Legal Basis & Security Concerns -->
+  <section class="slide" data-title="Legal & Security">
+    <p class="kicker">deep-dive · 1 / 2</p>
+    <h2 class="h2">法律依據與四大國家安全顧慮</h2>
+    <div class="grid g2 mt-l">
+      <div>
+        <h3 class="h4">法律基礎</h3>
+        <ul class="stack mt-m" style="line-height:2;color:var(--text-2)">
+          <li><span class="mono">EAR</span>（15 CFR 730-774）—— 雙用途物項管制</li>
+          <li><span class="mono">DPA</span>（50 USC 4501）—— 關鍵技術防護</li>
+          <li><span class="mono">E.O. 14083</span> —— 先進計算晶片與 AI 模權管制行政命令</li>
+          <li>指令未公開具體技術細節，僅說明「國家安全權限」</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h4">四大核心顧慮（據報導重組）</h3>
+        <div class="stack mt-m" style="line-height:2.2">
+          <div class="card card-accent">
+            <h4>1. 潛在濫用風險</h4>
+            <p class="dim">極高推理與程式碼生成能力 → 可能用於網路武器開發、自動化資訊戰</p>
+          </div>
+          <div class="card card-accent">
+            <h4>2. Jailbreak 技術洩露</h4>
+            <p class="dim">政府掌握繞過安全防護的具體手法（示範影片顯示利用已知漏洞繞過過濾器）</p>
+          </div>
+          <div class="card card-accent">
+            <h4>3. 防止技術外流</h4>
+            <p class="dim">避免先進 AI 能力轉移至戰略競爭對手國家或實體</p>
+          </div>
+          <div class="card card-accent">
+            <h4>4. 監管先例建立</h4>
+            <p class="dim">為未來更強大 AI 系統建立出口管制框架與執法經驗</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Impact Scope -->
+  <section class="slide" data-title="Impact Scope">
+    <p class="kicker">deep-dive · 2 / 2</p>
+    <h2 class="h2">禁令影響範圍與市場反應</h2>
+    <div class="grid g3 mt-l">
+      <div class="stat-box">
+        <div class="num">全球</div>
+        <div class="label">外國用戶立即失去存取權</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">五眼聯盟</div>
+        <div class="label">英、加、澳、紐受影響最深</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">內部</div>
+        <div class="label">外籍 Anthropic 員工亦被禁止</div>
+      </div>
+    </div>
+    <div class="grid g2 mt-l">
+      <div class="card card-accent">
+        <h4>學術與開發者社群</h4>
+        <p class="dim">研究專案中斷、產品原型開發停擺、寫論文失去基準模型</p>
+      </div>
+      <div class="card card-accent">
+        <h4>商業合作夥伴</h4>
+        <p class="dim">外國企業客戶需緊急尋找替代方案或暫停相關 AI 產品上線</p>
+      </div>
+      <div class="card card-accent">
+        <h4>輿論爭議焦點</h4>
+        <p class="dim">「國家安全」vs「開放科技」；專家憂心創下過度限制 AI 發展的先例</p>
+      </div>
+      <div class="card card-accent">
+        <h4>地緣政治訊號</h4>
+        <p class="dim">美方將 AI 模型視為關鍵戰略資產，類比晶片出口管制邏輯</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Anthropic Response -->
+  <section class="slide" data-title="Anthropic Response">
+    <p class="kicker">// response</p>
+    <h2 class="h2">Anthropic 官方回應與後續措施</h2>
+    <div class="grid g2 mt-l">
+      <div>
+        <h3 class="h4">公開聲明要點</h3>
+        <div class="terminal mt-m">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>anthropic.com/news/fable-mythos-access</span></div>
+<pre><span class="cmt">// 關鍵聲明摘錄</span>
+<span class="str">"must abruptly disable Fable 5 and Mythos 5</span>
+<span class="str"> for all our customers to ensure compliance"</span>
+
+<span class="str">"Access to all other Anthropic models</span>
+<span class="str"> will not be affected."</span>
+
+<span class="str">"We received the directive... at 5:21pm ET.</span>
+<span class="str"> The letter did not provide specific details</span>
+<span class="str"> of its national security concern."</span>
+
+<span class="str">"Our understanding is that the government</span>
+<span class="str"> believes it has become aware of a method</span>
+<span class="str"> of bypassing... Fable 5."</span>
+</pre>
+        </div>
+      </div>
+      <div>
+        <h3 class="h4">內部行動與未來展望</h3>
+        <ul class="stack mt-m" style="line-height:2.2">
+          <li class="card card-accent"><strong>安全加固</strong>：針對已知 jailbreak 方法推出補丁</li>
+          <li class="card card-accent"><strong>授權模式評估</strong>：考慮推出更具限制力的版本以符合管制</li>
+          <li class="card card-accent"><strong>政府溝通</strong>：持續對話以瞭解具體憂慮、尋求解決方案</li>
+          <li class="card card-accent"><strong>發布策略調整</strong>：未來模型可能優先考慮管制友善設計</li>
+        </ul>
+        <div class="mt-l">
+          <span class="tag term-badge">合規優先</span>
+          <span class="tag term-badge">安全加固</span>
+          <span class="tag term-badge">策略轉向</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Sources & References -->
+  <section class="slide" data-title="Sources">
+    <p class="kicker">// references.bib</p>
+    <h2 class="h2">關鍵來源與延伸閱讀</h2>
+    <div class="grid g2 mt-l">
+      <div>
+        <h3 class="h4">主流媒體報導</h3>
+        <ul class="stack mt-m" style="line-height:2">
+          <li><a class="source-link" href="https://www.nytimes.com/2026/06/12/technology/anthropic-mythos-fable5-blocked.html" target="_blank">紐約時報 · U.S. Bars Foreigners From Using Anthropic's Most Advanced A.I.</a></li>
+          <li><a class="source-link" href="https://www.bbc.com/news/articles/c932g3v3e13o" target="_blank">BBC · Anthropic's Claude Fable 5 and Mythos 5 AI suspended over security fears</a></li>
+          <li><a class="source-link" href="https://www.euronews.com/2026/06/13/why-anthropic-is-halting-access-to-its-fable-5-and-mythos-5-ai-models" target="_blank">Euronews · Why Anthropic is halting access to its Fable 5 and Mythos 5 AI models</a></li>
+          <li>路透社、美聯社、華爾街日報等同日跟進報導</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h4">官方文件與社群討論</h3>
+        <ul class="stack mt-m" style="line-height:2">
+          <li><a class="source-link" href="https://www.anthropic.com/news/fable-mythos-access" target="_blank">Anthropic 官方新聞稿 · Fable & Mythos access suspension</a></li>
+          <li><a class="source-link" href="https://isaacus.com/blog/our-response-to-the-us-ban-on-fable-5-and-mythos-5" target="_blank">Isaacus 部落格 · Our response to the US ban on Fable 5 and Mythos 5</a></li>
+          <li><a class="source-link" href="https://www.lesswrong.com/posts/f5avt6eEzkGJJqcCe/us-government-directive-to-suspend-access-to-fable-5-and" target="_blank">LessWrong 完整指令文本與分析</a></li>
+          <li>Reddit r/singularity、YouTube（Stylosa、Better Stack）現場解說</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-l">
+      <p class="dim mono" style="font-size:13px">搜尋關鍵字：<span class="term-badge">Fable 5 ban US government</span> <span class="term-badge">Anthropic export control</span> <span class="term-badge">Mythos 5 suspended</span></p>
+    </div>
+  </section>
+
+  <!-- 8. Q&A / Closing -->
+  <section class="slide center tc" data-title="Discussion">
+    <div>
+      <div class="mono" style="font-size:100px;color:var(--accent);font-weight:800;letter-spacing:-.04em">?</div>
+      <h2 class="h2 mt-s">討論與 Q&amp;A</h2>
+      <p class="lede" style="margin:14px auto;max-width:60ch">這是否會成為 AI 發展的「晶片時刻」？<br>出口管制將如何重塑全球 AI 產業版圖？</p>
+      <div class="row mt-l" style="justify-content:center;gap:24px">
+        <span class="tag">slides: github.com/hermes-agent/fable5-ban-deck</span>
+        <span class="tag">generated by Hermes Agent</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/gh/lewislulu/html-ppt-skill@main/assets/runtime.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/lewislulu/html-ppt-skill@main/assets/animations/fx-runtime.js"></script>
+</body>
+</html>
