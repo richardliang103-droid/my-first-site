@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="aurora">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>歡迎來到 Slide Hub</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/aurora.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+</head>
+<body data-themes="aurora,tokyo-night,catppuccin-mocha,minimal-white,xiaohongshu-white,soft-pastel,neo-brutalism" data-theme-base="../../assets/themes/">
+<div class="deck">
+
+  <!-- 1. Cover -->
+  <section class="slide" data-title="封面">
+    <p class="kicker">SLIDE HUB · 2026</p>
+    <h1 class="h1 anim-fade-up" data-anim="fade-up">歡迎來到<br><span class="gradient-text">Slide Hub</span></h1>
+    <p class="lede">一個會自動上線的簡報中心 — 用 html-ppt 做好，推上 GitHub，Vercel 自動部署。</p>
+    <div class="deck-footer"><span class="dim2">由 Hermes 建立</span><span class="slide-number" data-current="1" data-total="7"></span></div>
+    <div class="notes">這是 Slide Hub 的第一份簡報，同時也是說明書。按 ← → 翻頁，T 換主題，O 看總覽，F 全螢幕。</div>
+  </section>
+
+  <!-- 2. What -->
+  <section class="slide" data-title="這是什麼">
+    <p class="kicker">這是什麼</p>
+    <h2 class="h2">你的簡報，集中一處</h2>
+    <div class="grid g3 mt-l anim-stagger-list" data-anim-target>
+      <div class="card"><h4>📂 一個首頁</h4><p class="dim">點進去就看到最新的一份，往下捲是過往作品。</p></div>
+      <div class="card"><h4>⚡ 自動上線</h4><p class="dim">推到 GitHub 後 Vercel 自動部署，無需手動發佈。</p></div>
+      <div class="card"><h4>🗑 可以刪除</h4><p class="dim">不想留的作品，一個指令就移除並重新部署。</p></div>
+    </div>
+  </section>
+
+  <!-- 3. How it works -->
+  <section class="slide" data-title="運作方式">
+    <p class="kicker">運作方式</p>
+    <h2 class="h2">三步驟，從草稿到網址</h2>
+    <div class="grid g3 mt-l">
+      <div class="card"><h4>① 做</h4><p class="dim">用 html-ppt skill 生成一份 HTML 簡報。</p></div>
+      <div class="card"><h4>② 收</h4><p class="dim"><code>add-slide.sh</code> 把它收進 <code>slides/</code> 並登記。</p></div>
+      <div class="card"><h4>③ 上</h4><p class="dim"><code>publish.sh</code> 推上 GitHub → Vercel 自動部署。</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Structure -->
+  <section class="slide" data-title="結構">
+    <p class="kicker">資料夾結構</p>
+    <h2 class="h2">每份簡報一個資料夾</h2>
+    <div class="grid g2 mt-l">
+      <div class="card"><h4>index.html</h4><p class="dim">中心首頁，讀取 <code>manifest.json</code> 列出全部作品。</p></div>
+      <div class="card"><h4>manifest.json</h4><p class="dim">作品清單 — 標題、日期、路徑。新增/刪除都改這裡。</p></div>
+      <div class="card"><h4>slides/&lt;日期-標題&gt;/</h4><p class="dim">每份簡報自成一個資料夾，互不干擾。</p></div>
+      <div class="card"><h4>assets/</h4><p class="dim">主題、動畫、字型 — 所有簡報共用。</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Add -->
+  <section class="slide" data-title="新增">
+    <p class="kicker">新增一份</p>
+    <h2 class="h2">把做好的簡報收進來</h2>
+    <div class="card mt-l">
+      <pre style="margin:0;white-space:pre-wrap"><code>bash scripts/add-slide.sh &lt;做好的.html&gt; "簡報標題"
+bash scripts/publish.sh "新增：簡報標題"</code></pre>
+    </div>
+    <p class="dim" style="margin-top:16px">或者，直接跟你的 hermes agent 說「把這份簡報加到 slide-hub」即可。</p>
+  </section>
+
+  <!-- 6. Delete -->
+  <section class="slide" data-title="刪除">
+    <p class="kicker">刪除一份</p>
+    <h2 class="h2">不想留的，一個指令移除</h2>
+    <div class="card mt-l">
+      <pre style="margin:0;white-space:pre-wrap"><code>bash scripts/remove-slide.sh &lt;簡報-id&gt;
+bash scripts/publish.sh "移除：簡報-id"</code></pre>
+    </div>
+    <p class="dim" style="margin-top:16px">首頁上每張卡片的 🗑 也會幫你複製好刪除指令。</p>
+  </section>
+
+  <!-- 7. CTA -->
+  <section class="slide center tc" data-title="結語">
+    <div>
+      <p class="kicker">開始使用</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in">下一份簡報<br>就交給 <span class="gradient-text">Hermes</span></h1>
+      <p class="lede" style="margin:16px auto">按 ← → 翻頁 · T 切主題 · A 切動效 · F 全螢幕 · O 概覽 · S 備註</p>
+    </div>
+  </section>
+
+</div>
+<script src="../../assets/runtime.js"></script>
+</body>
+</html>

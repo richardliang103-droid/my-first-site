@@ -1,0 +1,19 @@
+{
+  "title": "Slide Hub",
+  "subtitle": "我的簡報中心 · 自動部署於 Vercel",
+  "updated": "2026-06-15",
+  "decks": [
+    {
+      "id": "2026-06-15-welcome-to-slide-hub",
+      "title": "歡迎來到 Slide Hub",
+      "date": "2026-06-15",
+      "description": "Slide Hub 的第一份簡報，同時也是使用說明 — 介紹它怎麼運作、怎麼新增與刪除。",
+      "path": "slides/2026-06-15-welcome-to-slide-hub/index.html",
+      "theme": "aurora",
+      "tags": [
+        "intro",
+        "說明"
+      ]
+    }
+  ]
+}

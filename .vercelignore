@@ -1,0 +1,5 @@
+# files that don't need to be served by Vercel
+scripts/
+*.md
+_legacy-first-page.html
+.DS_Store
