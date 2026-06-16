@@ -1,8 +1,16 @@
 {
   "title": "Slide Hub",
   "subtitle": "我的簡報中心 · 自動部署於 Vercel",
-  "updated": "2026-06-15",
+  "updated": "2026-06-16",
   "decks": [
+    {
+      "id": "2026-06-16-gold-research",
+      "title": "黃金未來 10 年價格趨勢研究",
+      "date": "2026-06-16",
+      "description": "基於 WGC、World Bank、JPMorgan、Reuters 多源數據的多情境分析，給出 2030/2036 價格區間預測",
+      "path": "slides/2026-06-16-gold-research/index.html",
+      "theme": "tokyo-night"
+    },
     {
       "id": "2026-06-15-welcome-to-slide-hub",
       "title": "歡迎來到 Slide Hub",
