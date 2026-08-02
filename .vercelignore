@@ -3,3 +3,4 @@ scripts/
 *.md
 _legacy-first-page.html
 .DS_Store
+.claude/

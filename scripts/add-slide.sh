@@ -33,6 +33,7 @@ DEST="slides/$ID"
 
 if [[ -e "$DEST" ]]; then echo "error: $DEST already exists (pick another date/name)" >&2; exit 1; fi
 mkdir -p "$DEST"
+trap 'rm -rf "$DEST"' ERR
 
 # copy the deck html + any sibling resources (style.css, images) — not nested dirs
 cp "$SRCFILE" "$DEST/index.html"
@@ -41,10 +42,20 @@ for f in "$SRCDIR"/*.css "$SRCDIR"/*.js "$SRCDIR"/*.png "$SRCDIR"/*.jpg "$SRCDIR
   bn="$(basename "$f")"; [[ "$bn" == "index.html" ]] && continue
   cp "$f" "$DEST/"
 done
+# warn about sibling subdirectories (e.g. images/) — these are silently skipped
+for d in "$SRCDIR"/*/; do
+  [[ -d "$d" ]] || continue
+  echo "⚠ skipping subfolder $(basename "$d")/ — only top-level files are copied; move its contents up or copy it manually into $DEST/" >&2
+done
 shopt -u nullglob
 
-# normalize asset paths to the hub's shared assets (repo-root /assets, two levels up)
-sed -i -E 's#(href|src|data-theme-base)="(\.\./)+assets/#\1="../../assets/#g' "$DEST/index.html"
+# normalize asset paths to the hub's shared assets (repo-root /assets, two levels up),
+# and vendor any leftover html-ppt-skill CDN references to the same local assets.
+sed -E -i.bak \
+  -e 's#(href|src|data-theme-base)="(\.\./)+assets/#\1="../../assets/#g' \
+  -e 's#(href|src)="https://cdn\.jsdelivr\.net/gh/lewislulu/html-ppt-skill@[^"/]*/assets/#\1="../../assets/#g' \
+  "$DEST/index.html"
+rm -f "$DEST/index.html.bak"
 
 # auto-detect theme from the deck
 THEME="$(grep -oE 'data-theme="[^"]+"' "$DEST/index.html" | head -1 | sed -E 's/.*"([^"]+)".*/\1/' || true)"

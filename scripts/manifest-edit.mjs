@@ -10,7 +10,13 @@ import { fileURLToPath } from "node:url";
 const __dir = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dir, "..");
 const MF = path.join(ROOT, "manifest.json");
-const today = new Date().toISOString().slice(0, 10);
+
+function localDate() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+const today = localDate();
 
 function load() {
   try { return JSON.parse(fs.readFileSync(MF, "utf8")); }
